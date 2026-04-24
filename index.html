@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>情侣互动空间</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link id="theme-link" rel="stylesheet" href="css/themes/default.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-left">
+                <div class="user-avatar" id="userAvatar">👧</div>
+                <div class="user-info">
+                    <div class="user-name" id="userName">她</div>
+                    <div class="user-greeting" id="userGreeting">欢迎回来</div>
+                </div>
+            </div>
+            <div class="header-center">
+                <h1 class="app-title">💕 情侣互动空间 💕</h1>
+            </div>
+            <div class="header-right">
+                <div class="partner-avatar" id="partnerAvatar">👦</div>
+                <div class="partner-info">
+                    <div class="partner-name" id="partnerName">他</div>
+                    <div class="partner-status">在线</div>
+                </div>
+            </div>
+        </header>
+
+        <nav class="app-nav">
+            <button class="nav-item active" data-module="home">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-text">首页</span>
+            </button>
+            <button class="nav-item" data-module="wallet">
+                <span class="nav-icon">💰</span>
+                <span class="nav-text">资金库</span>
+            </button>
+            <button class="nav-item" data-module="alarm">
+                <span class="nav-icon">⏰</span>
+                <span class="nav-text">闹铃</span>
+            </button>
+            <button class="nav-item" data-module="wishpool">
+                <span class="nav-icon">🎋</span>
+                <span class="nav-text">许愿池</span>
+            </button>
+            <button class="nav-item" data-module="opinionbox">
+                <span class="nav-icon">📮</span>
+                <span class="nav-text">意见箱</span>
+            </button>
+            <button class="nav-item" data-module="pet">
+                <span class="nav-icon">🐱</span>
+                <span class="nav-text">养宠物</span>
+            </button>
+        </nav>
+
+        <main class="app-main">
+            <div class="module-container" id="home-module">
+                <div class="welcome-section">
+                    <h2>欢迎来到情侣互动空间！</h2>
+                    <p>这里是你们的专属天地，可以一起管理资金、设置提醒、许下愿望、分享意见，还可以一起养宠物哦！</p>
+                </div>
+                <div class="quick-actions">
+                    <div class="quick-action-card" data-module="wallet">
+                        <div class="quick-action-icon">💰</div>
+                        <div class="quick-action-title">资金库</div>
+                        <div class="quick-action-desc">共同管理你们的小金库</div>
+                    </div>
+                    <div class="quick-action-card" data-module="alarm">
+                        <div class="quick-action-icon">⏰</div>
+                        <div class="quick-action-title">闹铃提醒</div>
+                        <div class="quick-action-desc">重要日子不再错过</div>
+                    </div>
+                    <div class="quick-action-card" data-module="wishpool">
+                        <div class="quick-action-icon">🎋</div>
+                        <div class="quick-action-title">许愿池</div>
+                        <div class="quick-action-desc">告诉对方你的心愿</div>
+                    </div>
+                    <div class="quick-action-card" data-module="opinionbox">
+                        <div class="quick-action-icon">📮</div>
+                        <div class="quick-action-title">意见箱</div>
+                        <div class="quick-action-desc">真诚沟通，增进感情</div>
+                    </div>
+                    <div class="quick-action-card" data-module="pet">
+                        <div class="quick-action-icon">🐱</div>
+                        <div class="quick-action-title">养宠物</div>
+                        <div class="quick-action-desc">一起照顾可爱的小动物</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="module-container" id="wallet-module" style="display: none;">
+                <div class="module-header">
+                    <h2>💰 共同资金库</h2>
+                    <button class="add-btn" onclick="walletModule.showAddModal()">+ 新增记录</button>
+                </div>
+                <div class="wallet-summary">
+                    <div class="summary-card">
+                        <div class="summary-label">总收入</div>
+                        <div class="summary-value income" id="totalIncome">¥0.00</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-label">总支出</div>
+                        <div class="summary-value expense" id="totalExpense">¥0.00</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-label">结余</div>
+                        <div class="summary-value balance" id="totalBalance">¥0.00</div>
+                    </div>
+                </div>
+                <div class="wallet-list" id="walletList">
+                    <div class="empty-state">
+                        <div class="empty-icon">💰</div>
+                        <div class="empty-text">暂无资金记录</div>
+                        <div class="empty-hint">点击上方按钮添加第一条记录</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="module-container" id="alarm-module" style="display: none;">
+                <div class="module-header">
+                    <h2>⏰ 闹铃提醒</h2>
+                    <button class="add-btn" onclick="alarmModule.showAddModal()">+ 新增提醒</button>
+                </div>
+                <div class="alarm-list" id="alarmList">
+                    <div class="empty-state">
+                        <div class="empty-icon">⏰</div>
+                        <div class="empty-text">暂无提醒</div>
+                        <div class="empty-hint">点击上方按钮添加重要日期提醒</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="module-container" id="wishpool-module" style="display: none;">
+                <div class="module-header">
+                    <h2>🎋 许愿池</h2>
+                    <button class="add-btn" onclick="wishpoolModule.showAddModal()">+ 许个愿望</button>
+                </div>
+                <div class="wishpool-list" id="wishpoolList">
+                    <div class="empty-state">
+                        <div class="empty-icon">🎋</div>
+                        <div class="empty-text">暂无愿望</div>
+                        <div class="empty-hint">点击上方按钮许下你的愿望</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="module-container" id="opinionbox-module" style="display: none;">
+                <div class="module-header">
+                    <h2>📮 意见箱</h2>
+                    <button class="add-btn" onclick="opinionboxModule.showAddModal()">+ 写留言</button>
+                </div>
+                <div class="opinionbox-list" id="opinionboxList">
+                    <div class="empty-state">
+                        <div class="empty-icon">📮</div>
+                        <div class="empty-text">暂无留言</div>
+                        <div class="empty-hint">点击上方按钮写下你的想法</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="module-container" id="pet-module" style="display: none;">
+                <div class="module-header">
+                    <h2>🐱 一起养宠物</h2>
+                </div>
+                <div class="pet-container">
+                    <div class="pet-display">
+                        <div class="pet-avatar" id="petAvatar">🐱</div>
+                        <div class="pet-info">
+                            <div class="pet-name" id="petName">小白</div>
+                            <div class="pet-level">等级: <span id="petLevel">1</span></div>
+                        </div>
+                    </div>
+                    <div class="pet-stats">
+                        <div class="stat-item">
+                            <div class="stat-label">饥饿值</div>
+                            <div class="stat-bar">
+                                <div class="stat-fill" id="hungerBar" style="width: 80%;"></div>
+                            </div>
+                            <div class="stat-value"><span id="hungerValue">80</span>/100</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">心情值</div>
+                            <div class="stat-bar">
+                                <div class="stat-fill" id="moodBar" style="width: 90%;"></div>
+                            </div>
+                            <div class="stat-value"><span id="moodValue">90</span>/100</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">健康值</div>
+                            <div class="stat-bar">
+                                <div class="stat-fill" id="healthBar" style="width: 100%;"></div>
+                            </div>
+                            <div class="stat-value"><span id="healthValue">100</span>/100</div>
+                        </div>
+                    </div>
+                    <div class="pet-actions">
+                        <button class="pet-action-btn" onclick="petModule.feedPet()">🍖 喂食</button>
+                        <button class="pet-action-btn" onclick="petModule.playWithPet()">🎾 玩耍</button>
+                        <button class="pet-action-btn" onclick="petModule.cleanPet()">🛁 清洁</button>
+                        <button class="pet-action-btn" onclick="petModule.renamePet()">✏️ 改名</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">新增</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeModal()">取消</button>
+                <button class="btn-confirm" id="modalConfirm">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/wallet.js"></script>
+    <script src="js/alarm.js"></script>
+    <script src="js/wishpool.js"></script>
+    <script src="js/opinionbox.js"></script>
+    <script src="js/pet.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

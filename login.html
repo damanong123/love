@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>情侣互动空间 - 登录</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-title">
+            <h1>💕 情侣互动空间 💕</h1>
+            <p>选择你的身份，开始甜蜜之旅</p>
+        </div>
+        <div class="login-options">
+            <div class="login-card female-card" onclick="loginAs('female')">
+                <div class="card-icon">👧</div>
+                <div class="card-title">她</div>
+                <div class="card-subtitle">Hello Kitty 风格</div>
+                <div class="card-features">
+                    <span>🎀 粉色浪漫</span>
+                    <span>💖 可爱温馨</span>
+                    <span>🌸 甜蜜氛围</span>
+                </div>
+            </div>
+            <div class="login-card male-card" onclick="loginAs('male')">
+                <div class="card-icon">👦</div>
+                <div class="card-title">他</div>
+                <div class="card-subtitle">海贼王 风格</div>
+                <div class="card-features">
+                    <span>⚓ 冒险精神</span>
+                    <span>💪 热血激情</span>
+                    <span>🌟 自由奔放</span>
+                </div>
+            </div>
+        </div>
+        <div class="login-footer">
+            <p>❤️ 爱是陪伴，爱是分享 ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        function loginAs(gender) {
+            localStorage.setItem('userGender', gender);
+            localStorage.setItem('userName', gender === 'female' ? '她' : '他');
+            localStorage.setItem('partnerName', gender === 'female' ? '他' : '她');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
