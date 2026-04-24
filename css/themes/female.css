@@ -1,0 +1,382 @@
+:root {
+    --primary-color: #ff69b4;
+    --primary-light: #ffe6ee;
+    --secondary-color: #e74c3c;
+    --accent-color: #f39c12;
+    --bg-color: #fff5f7;
+    --card-bg: white;
+    --text-primary: #333;
+    --text-secondary: #7f8c8d;
+    --border-color: #ffccd5;
+    --success-color: #2ecc71;
+    --warning-color: #f39c12;
+    --error-color: #e74c3c;
+    --kitty-pink: #ff69b4;
+    --kitty-light-pink: #ffe6ee;
+    --kitty-dark-pink: #ff1493;
+    --kitty-white: #ffffff;
+    --kitty-blue: #87ceeb;
+}
+
+body {
+    background-color: var(--bg-color);
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255, 105, 180, 0.1) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(255, 105, 180, 0.1) 0%, transparent 20%);
+}
+
+.login-page {
+    background: linear-gradient(135deg, #ffe6ee 0%, #ffb6c1 50%, #ff69b4 100%);
+}
+
+.login-title h1 {
+    color: var(--kitty-dark-pink);
+    text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+}
+
+.female-card {
+    border-color: var(--kitty-pink);
+    background: linear-gradient(135deg, #ffffff 0%, #ffe6ee 50%, #ffccdd 100%);
+    box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+}
+
+.male-card {
+    border-color: var(--kitty-blue);
+    background: linear-gradient(135deg, #ffffff 0%, #e6f0ff 50%, #cce5ff 100%);
+    box-shadow: 0 10px 30px rgba(135, 206, 235, 0.2);
+}
+
+.female-card .card-title {
+    color: var(--kitty-dark-pink);
+}
+
+.male-card .card-title {
+    color: var(--kitty-blue);
+}
+
+.login-footer {
+    color: var(--kitty-dark-pink);
+}
+
+.app-header {
+    background: linear-gradient(135deg, #ffffff 0%, #ffe6ee 100%);
+    border-bottom: 3px solid var(--kitty-pink);
+}
+
+.user-avatar {
+    background: linear-gradient(135deg, #ffe6ee 0%, #ff69b4 100%);
+    border: 3px solid var(--kitty-dark-pink);
+}
+
+.partner-avatar {
+    background: linear-gradient(135deg, #e6f0ff 0%, #87ceeb 100%);
+    border: 3px solid var(--kitty-blue);
+}
+
+.app-title {
+    color: var(--kitty-dark-pink);
+    text-shadow: 1px 1px 2px rgba(255, 105, 180, 0.2);
+}
+
+.app-nav {
+    background: linear-gradient(135deg, #ffffff 0%, #ffe6ee 100%);
+    border-bottom: 2px solid var(--kitty-pink);
+}
+
+.nav-item {
+    transition: all 0.3s ease;
+}
+
+.nav-item:hover {
+    background: var(--kitty-light-pink);
+    transform: translateY(-2px);
+}
+
+.nav-item.active {
+    background: linear-gradient(135deg, var(--kitty-light-pink) 0%, #ffccdd 100%);
+    color: var(--kitty-dark-pink);
+    border: 2px solid var(--kitty-pink);
+}
+
+.nav-item.active .nav-icon {
+    animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.module-container {
+    background: linear-gradient(135deg, #ffffff 0%, #fff5f7 100%);
+    border: 2px solid var(--kitty-light-pink);
+}
+
+.module-header h2 {
+    color: var(--kitty-dark-pink);
+}
+
+.add-btn {
+    background: linear-gradient(135deg, var(--kitty-pink) 0%, var(--kitty-dark-pink) 100%);
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+}
+
+.add-btn:hover {
+    background: linear-gradient(135deg, var(--kitty-dark-pink) 0%, #cc1177 100%);
+    transform: translateY(-2px);
+}
+
+.welcome-section h2 {
+    color: var(--kitty-dark-pink);
+}
+
+.quick-action-card {
+    background: linear-gradient(135deg, #ffffff 0%, #ffe6ee 100%);
+    border: 2px solid var(--kitty-light-pink);
+    transition: all 0.3s ease;
+}
+
+.quick-action-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(255, 105, 180, 0.2);
+    border-color: var(--kitty-pink);
+}
+
+.quick-action-card:hover .quick-action-icon {
+    animation: spin 0.5s ease-in-out;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(10deg); }
+    100% { transform: rotate(0deg); }
+}
+
+.quick-action-title {
+    color: var(--kitty-dark-pink);
+}
+
+.wallet-summary {
+    gap: 20px;
+}
+
+.summary-card {
+    background: linear-gradient(135deg, #ffffff 0%, #ffe6ee 100%);
+    border: 2px solid var(--kitty-light-pink);
+    border-radius: 15px;
+}
+
+.summary-label {
+    color: var(--kitty-pink);
+}
+
+.summary-value.income {
+    color: var(--success-color);
+}
+
+.summary-value.expense {
+    color: var(--error-color);
+}
+
+.summary-value.balance {
+    color: var(--kitty-dark-pink);
+}
+
+.transaction-item, .alarm-item, .wish-item, .opinion-item {
+    background: linear-gradient(135deg, #ffffff 0%, #fff5f7 100%);
+    border: 1px solid var(--kitty-light-pink);
+    border-radius: 12px;
+}
+
+.transaction-item:hover, .alarm-item:hover, .wish-item:hover, .opinion-item:hover {
+    background: linear-gradient(135deg, #ffe6ee 0%, #ffccdd 100%);
+    border-color: var(--kitty-pink);
+}
+
+.transaction-description, .alarm-title, .wish-title, .opinion-title {
+    color: var(--kitty-dark-pink);
+}
+
+.transaction-amount.income {
+    color: var(--success-color);
+}
+
+.transaction-amount.expense {
+    color: var(--error-color);
+}
+
+.edit-btn {
+    background: linear-gradient(135deg, var(--kitty-blue) 0%, #4682b4 100%);
+}
+
+.edit-btn:hover {
+    background: linear-gradient(135deg, #4682b4 0%, #2c5aa0 100%);
+}
+
+.delete-btn {
+    background: linear-gradient(135deg, var(--error-color) 0%, #c0392b 100%);
+}
+
+.delete-btn:hover {
+    background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+}
+
+.empty-icon {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.empty-text {
+    color: var(--kitty-pink);
+}
+
+.pet-container {
+    background: linear-gradient(135deg, #ffffff 0%, #fff5f7 100%);
+    border: 2px solid var(--kitty-light-pink);
+    border-radius: 20px;
+    padding: 30px;
+}
+
+.pet-avatar {
+    animation: bounce 2s infinite, wiggle 3s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-5deg); }
+    75% { transform: rotate(5deg); }
+}
+
+.pet-name {
+    color: var(--kitty-dark-pink);
+}
+
+.pet-level {
+    color: var(--kitty-pink);
+}
+
+.stat-label {
+    color: var(--kitty-dark-pink);
+}
+
+.stat-bar {
+    background: var(--kitty-light-pink);
+    border: 1px solid var(--kitty-pink);
+}
+
+.stat-fill {
+    background: linear-gradient(90deg, var(--kitty-pink) 0%, var(--kitty-dark-pink) 100%);
+}
+
+.stat-value {
+    color: var(--kitty-pink);
+}
+
+.pet-action-btn {
+    background: linear-gradient(135deg, var(--kitty-pink) 0%, var(--kitty-dark-pink) 100%);
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+}
+
+.pet-action-btn:hover {
+    background: linear-gradient(135deg, var(--kitty-dark-pink) 0%, #cc1177 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 105, 180, 0.4);
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #ffffff 0%, #fff5f7 100%);
+    border: 3px solid var(--kitty-pink);
+    border-radius: 20px;
+}
+
+.modal-header {
+    border-bottom: 2px solid var(--kitty-light-pink);
+}
+
+.modal-header h3 {
+    color: var(--kitty-dark-pink);
+}
+
+.modal-close {
+    color: var(--kitty-pink);
+}
+
+.modal-close:hover {
+    color: var(--kitty-dark-pink);
+}
+
+.form-group label {
+    color: var(--kitty-dark-pink);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    border-color: var(--kitty-light-pink);
+    background: #fffafb;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--kitty-pink);
+    box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.2);
+}
+
+.modal-footer {
+    border-top: 2px solid var(--kitty-light-pink);
+}
+
+.btn-cancel {
+    background: linear-gradient(135deg, var(--text-secondary) 0%, var(--text-primary) 100%);
+}
+
+.btn-cancel:hover {
+    background: linear-gradient(135deg, var(--text-primary) 0%, #2c3e50 100%);
+}
+
+.btn-confirm {
+    background: linear-gradient(135deg, var(--kitty-pink) 0%, var(--kitty-dark-pink) 100%);
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+}
+
+.btn-confirm:hover {
+    background: linear-gradient(135deg, var(--kitty-dark-pink) 0%, #cc1177 100%);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .app-header {
+        padding: 10px 15px;
+    }
+
+    .app-nav {
+        padding: 10px 15px;
+        gap: 5px;
+    }
+
+    .nav-item {
+        padding: 8px 12px;
+    }
+
+    .module-container {
+        padding: 15px;
+    }
+
+    .pet-container {
+        padding: 20px;
+    }
+
+    .pet-actions {
+        gap: 10px;
+    }
+
+    .pet-action-btn {
+        padding: 12px 20px;
+        font-size: 0.9rem;
+    }
+}
